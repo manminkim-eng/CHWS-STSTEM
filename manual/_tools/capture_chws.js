@@ -6,7 +6,7 @@ const VW=1440,VH=900,DSF=1.25,PORT=+(process.env.MM_PORT||8899);
 /* 예제 A = 냉수 주관 · 강관 SGP · 부하 350 kW · 냉방 냉수 7/12℃ · 허용 압력강하 30 mmAq/m · 설계 유속 2.0 m/s · 10층 × 3.6 m
    예제 B = 온수 분기관 · 동관 · 유량 50 LPM · 허용 압력강하 20 mmAq/m · 설계 유속 1.5 m/s · 5층 × 3.3 m */
 const FREEZE=`(()=>{const T=new Date(2026,9,13,10,0,0).getTime();const D=Date;class F extends D{constructor(...a){if(a.length)super(...a);else super(T);}static now(){return T;}}window.Date=F;window.alert=()=>{};window.confirm=()=>true;try{localStorage.clear();localStorage.setItem('pwa-banner-dismissed','1')}catch(e){}})()`;
-const HIDE='#pwa-banner,#pwa-install-banner,#ios-modal,#toast,.toast,#toastMsg{display:none!important}';
+const HIDE='.mm-hdr{position:static!important}#pwa-banner,#pwa-install-banner,#ios-modal,#toast,.toast,#toastMsg{display:none!important}';
 const FLAT='.calc-col-right{position:static!important;max-height:none!important;overflow:visible!important}';
 const HELP=`window.__vis=e=>e&&e.getClientRects().length>0;
 window.__card=t=>{const h=[...document.querySelectorAll('.card-tit')].find(e=>__vis(e)&&e.textContent.trim().startsWith(t));return h?h.closest('.card'):null;};
@@ -72,12 +72,12 @@ const SHOTS=[
  /* v6.1.6 — 음수 입력(층 높이 −3.6) → 산정 안 함 · 「입력 확인」 배지 · A4 「산정 대기」 */
  {id:'s32_invalid',pre:"__A();(()=>{const e=document.getElementById('inp-floorht');e.value='-3.6';e.dispatchEvent(new Event('input',{bubbles:true}));liveCalc();})();scrollTo(0,0)",wait:700,clip:'card:STEP 3',m:[['#inp-floorht','층 높이 음수 — 빨간 테두리 · 「음수 — 산정 안 함」'],['up:#p-pdrop|.crow','파라미터 — 「입력 확인 … 산정 안 함」']]},
  {id:'s34_wait_badge',clip:'card:STEP 4',m:[['#result-badge','결과 배지 「입력 확인」'],['#result-placeholder','결과 지움(옛 결과 남기지 않음)']]},
- {id:'s33_a4_wait',pre:"__tab('a4');scrollTo(0,0)",wait:1200,clip:'#a4Page',post:"__A()",m:[['#a4Page','A4 「산정 대기」'],['#a4Page .mm-warn-note','⚠ 입력 확인 줄']]},
+ {id:'s33_a4_wait',pre:"__tab('a4');scrollTo(0,0)",wait:1200,clip:'#a4Page',post:"__A()",m:[['#a4Page','A4 「산정 대기」'],['#a4Page .mm-warn-note','입력 확인 줄']]},
  /* v6.1.7 J3 — 적합 관경 없음 화면 · J1 — STS 「(SGP 내경 근사)」 · J2 — 공급 온도 0 ℃ 경고 */
  {id:'s35_nofit_result',pre:"__N();__flat(true);scrollTo(0,0)",wait:700,clip:'#pipeHero',union:'#flowDiagram',m:[['#pipeHero .prh-box','「적합 관경 없음」 · 「없음」 · 참고 관경'],['#flowDiagram .flow-pipe','흐름도 「참고 ○A」']]},
  {id:'s36_nofit_summary',clip:'up:#res-flow|.cbox',union:'#tbl-alt',m:[['up:#res-pipe|.crow','「적합 관경 없음 — 참고 ○A(대체 관경)」'],['#tbl-alt tr.highlight','대안 표 「◀ 참고」']]},
  {id:'s37_nofit_guide',pre:"__flat(false);__tab('guide');scrollTo(0,0)",wait:800,clip:'card:현재 산정 결과',m:[['#guide-result-badge','배지 「적합 관경 없음 — 재검토」'],['#guide-judge-grid > *:first-child','판정 카드 「적합 관경 없음 · 참고 ○A」']]},
- {id:'s38_nofit_a4',pre:"__tab('a4');scrollTo(0,0);setTimeout(()=>__rng(1,3),900)",wait:1500,clip:'#__rng',post:"__rng(null);__A()",m:[['#a4Page tr.hl','「★ 적합 관경 없음」 · 「없음(참고 ○A · 대체 관경)」']]},
+ {id:'s38_nofit_a4',pre:"__tab('a4');scrollTo(0,0);setTimeout(()=>__rng(1,3),900)",wait:1500,clip:'#__rng',post:"__rng(null);__A()",m:[['#a4Page tr.hl','「적합 관경 없음」 · 「없음(참고 ○A · 대체 관경)」']]},
  {id:'s39_sts_label',pre:"__S();__flat(true);scrollTo(0,0)",wait:700,clip:'#pipeHero',post:"__flat(false)",m:[['#pipeHero .prh-sub','「스테인리스 STS (SGP 내경 근사)」']]},
  {id:'s40_temp0',pre:"__A();(()=>{const e=document.getElementById('inp-ts');e.value='0';e.dispatchEvent(new Event('input',{bubbles:true}));onTempInput();liveCalc();})();scrollTo(0,0)",wait:700,clip:'card:STEP 2',post:"__A()",m:[['#inp-ts','공급 온도 0 ℃ — 빨간 테두리 · 「0 ℃ 그대로 계산」']]},
 ];
