@@ -30,6 +30,7 @@ assert T0['ts'] == 0 and T0['dt'] == 12 and round(T0['flowKgh']) == 25083 and T0
 
 VER = 'Ver-6.1'
 REL = 'v6.1.7'
+TOOL = 'v6.1.14'   # 대상 프로그램 판(2026-12-14) — 위 값은 본문 · 변경 내역의 화면 대응 판
 DATE = '2026-11-24'
 PDF = 'CHWS_사용자매뉴얼_Ver-6.1.pdf'
 APP_URL = 'https://manminkim-eng.github.io/CHWS-STSTEM/'
@@ -78,6 +79,7 @@ EXTRA_CSS = """<style>
 #fig-s40_temp0{max-width:420px}
 #fig-s38_nofit_a4{max-width:640px}
 .k1 td:first-child,.k1 th:first-child{white-space:nowrap}
+@media print,screen and (min-width:768px){.k1m td:first-child,.k1m th:first-child{white-space:nowrap}.k2 td:first-child{min-width:170px}}
 @media (max-width:1240px){.eq{white-space:pre-wrap;word-break:keep-all}}
 .eq .c{display:block;margin-top:2px}
 .pair>div{min-width:0}
@@ -94,6 +96,7 @@ EXTRA_CSS = """<style>
 }
 </style>"""
 K = lambda t: '<div class="k1">' + t + '</div>'
+KM = lambda t: '<div class="k1m">' + t + '</div>'   # 첫 칸 한 줄(화면 768px 이상 · 인쇄)
 BR = lambda t: '<div class="brk">' + t + '</div>'
 
 def res_rows(e):
@@ -129,7 +132,7 @@ S = []
 S.append(f"""{EXTRA_CSS}<section class="ch" id="ch0"><h2><span class="n">00</span>이 매뉴얼에 대하여</h2>
 <p class="lead">냉온수 배관 관경 산정 시스템은 냉 · 온수 유량(또는 냉난방 부하와 공급 · 환수 온도)을 넣으면 <b>Hazen-Williams 식</b>으로 허용 압력강하를, <b>연속방정식</b>으로 유속을 검토해 두 조건을 모두 만족하는 가장 작은 호칭지름을 고르고 A4 관경 산정서를 만듭니다.</p>
 {K(T([
- ['대상 프로그램', f'냉온수 배관 관경 산정 시스템 <b>MANMIN {VER}</b>({REL}) — 탭 막대 「📘 매뉴얼」 버튼으로 이 문서가 열립니다'],
+ ['대상 프로그램', f'냉온수 배관 관경 산정 시스템 <b>MANMIN {VER}</b>({TOOL}) — 탭 막대 「📘 매뉴얼」 버튼으로 이 문서가 열립니다'],
  ['접속 주소', f'<a href="{APP_URL}" target="_blank" rel="noopener">manminkim-eng.github.io/CHWS-STSTEM</a>'],
  ['매뉴얼 판', f'<b>{VER}</b> (화면 표기와 같은 판 번호 · {REL} 화면 기준) · {DATE} · 계산서(A4) 그림 2026-12-14 갱신(v6.1.13) · 작성 김만민 건축사(㈜대성건축사사무소)'],
  ['내려받기', f'<a href="{PDF}" download>PDF(A4)</a> · <a href="../index.html">냉온수 배관 관경 산정 시스템 열기</a>'],
@@ -346,12 +349,12 @@ S.append(f"""<section class="ch" id="ch4"><h2><span class="n">04</span>기술기
  ['별표 5 2.1.7(550 kPa)', '<b>위생기구 급수압</b> 기준(감압밸브 또는 급수 조닝)입니다. 냉 · 온수 밀폐계에는 적용하지 않습니다'],
 ], ['기준', '내용']))}
 <h3 id="s4-9">4-9. 배관 지지 간격 (별표 8 3.1.4 표 1)</h3>
-{BR(T([
+{BR(KM(T([
  ['강관', '20A 이하 1.8 · 25~40A 2.0 · 50~80A 3.0 · 100~150A 4.0 · 200A 이상 5.0 m 이내'],
  ['동관 · 스테인리스관', '20A 이하 1.0 · 25~40A 1.5 · 50A 2.0 · 65~100A 2.5 · 125A 이상 3.0 m 이내'],
  ['경질 염화 비닐관', '16A 이하 0.75 · 20~40A 1.0 · 50A 1.2 · 65~125A 1.5 · 150A 이상 2.0 m 이내'],
  ['수직관(강관 · 동관 · STS · PVC)', '각 층에 1개소 이상 · 실내 수직관은 각 층마다 신축을 방해하지 않는 흔들림 방지철물 1개소 이상(3.1.4(2)) · 동관 · 스테인리스강관은 절연조치(3.1.4(3)) · 주철관 수직관은 표 1 별도'],
-], ['배관', '지지 간격']))}
+], ['배관', '지지 간격'])))}
 <h3 id="s4-10">4-10. 계산 범위·한계</h3>
 {K(T([
  ['계산하는 것', '배관 한 구간의 관경 · 유속 · 단위 압력강하 · 최대 허용 유량 · 정수두'],
