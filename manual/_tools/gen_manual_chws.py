@@ -30,7 +30,7 @@ assert T0['ts'] == 0 and T0['dt'] == 12 and round(T0['flowKgh']) == 25083 and T0
 
 VER = 'Ver-6.1'
 REL = 'v6.1.7'
-TOOL = 'v6.1.15'   # 대상 프로그램 판(2026-12-15) — 위 값은 본문 · 변경 내역의 화면 대응 판
+TOOL = 'v6.1.16'   # 대상 프로그램 판(2026-12-16) — 위 값은 본문 · 변경 내역의 화면 대응 판
 DATE = '2026-11-24'
 PDF = 'CHWS_사용자매뉴얼_Ver-6.1.pdf'
 APP_URL = 'https://manminkim-eng.github.io/CHWS-STSTEM/'
